@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kepala Dukuh — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+<script src="data.js"></script>
+<main class="admin-main" id="adminMain">
+  <div class="admin-content">
+
+    <div class="acard">
+      <div class="acard-title"><i class="ti ti-user-star"></i> Edit Kepala Dukuh</div>
+
+      <div class="aform-row">
+        <div class="aform-group">
+          <label>Jabatan</label>
+          <input type="text" id="kd-jabatan" />
+        </div>
+        <div class="aform-group">
+          <label>Nama</label>
+          <input type="text" id="kd-nama" />
+        </div>
+      </div>
+
+      <div class="aform-row">
+        <div class="aform-group">
+          <label>Periode</label>
+          <input type="text" id="kd-periode" placeholder="misal: 2020 – 2026" />
+        </div>
+        <div class="aform-group">
+          <label>WhatsApp</label>
+          <input type="text" id="kd-wa" placeholder="628123456789" />
+          <div class="aform-hint">Format: 62xxx (tanpa +, tanpa spasi)</div>
+        </div>
+      </div>
+
+      <div class="aform-group">
+        <label>Foto (URL Link)</label>
+        <input type="url" id="kd-foto" placeholder="https://..." />
+      </div>
+
+      <div class="aform-group">
+        <label>Quote Singkat (untuk Beranda)</label>
+        <textarea id="kd-quote" rows="2"></textarea>
+        <div class="aform-hint">Kalimat ajakan singkat yang ditampilkan di halaman Beranda</div>
+      </div>
+
+      <div class="aform-group">
+        <label>Sambutan</label>
+        <textarea id="kd-sambutan" rows="3"></textarea>
+      </div>
+
+      <div class="aform-group">
+        <label>Tugas Pokok (satu per baris)</label>
+        <textarea id="kd-tugas" rows="5"></textarea>
+      </div>
+
+      <button class="abtn-save" onclick="saveKepala()"><i class="ti ti-device-floppy"></i> Simpan</button>
+    </div>
+
+  </div>
+</main>
+
+<script src="admin-components.js"></script>
+<script>
+renderAdminShell('Kepala Dukuh');
+
+function loadForm() {
+  const k = DATA.kepala;
+  document.getElementById('kd-jabatan').value  = k.jabatan;
+  document.getElementById('kd-nama').value     = k.nama;
+  document.getElementById('kd-periode').value  = k.periode;
+  document.getElementById('kd-wa').value       = k.wa;
+  document.getElementById('kd-foto').value     = k.foto;
+  document.getElementById('kd-quote').value    = k.quote;
+  document.getElementById('kd-sambutan').value = k.sambutan;
+  document.getElementById('kd-tugas').value    = k.tugas.join('\n');
+}
+
+function saveKepala() {
+  DATA.kepala.jabatan  = document.getElementById('kd-jabatan').value.trim();
+  DATA.kepala.nama     = document.getElementById('kd-nama').value.trim();
+  DATA.kepala.periode  = document.getElementById('kd-periode').value.trim();
+  DATA.kepala.wa       = document.getElementById('kd-wa').value.trim();
+  DATA.kepala.foto     = document.getElementById('kd-foto').value.trim();
+  DATA.kepala.quote    = document.getElementById('kd-quote').value.trim();
+  DATA.kepala.sambutan = document.getElementById('kd-sambutan').value.trim();
+  DATA.kepala.tugas    = document.getElementById('kd-tugas').value.split('\n').map(s=>s.trim()).filter(Boolean);
+
+  // sinkronkan dengan struktur.kepala juga
+  DATA.struktur.kepala.nama    = DATA.kepala.nama;
+  DATA.struktur.kepala.jabatan = DATA.kepala.jabatan;
+  DATA.struktur.kepala.wa      = DATA.kepala.wa;
+  DATA.struktur.kepala.foto    = DATA.kepala.foto;
+
+  showToast('Data Kepala Dukuh disimpan. Klik Export di Pengaturan untuk menyimpan permanen.');
+}
+
+loadForm();
+</script>
+</body>
+</html>

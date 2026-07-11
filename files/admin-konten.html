@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konten Halaman — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+<script src="data.js"></script>
+<main class="admin-main" id="adminMain">
+  <div class="admin-content">
+
+    <!-- Hero / Beranda -->
+    <div class="acard">
+      <div class="acard-title"><i class="ti ti-home"></i> Konten Beranda (Hero)</div>
+      <div class="aform-group">
+        <label>Tagline Hero</label>
+        <textarea id="kn-tagline" rows="2"></textarea>
+        <div class="aform-hint">Kalimat pembuka di bawah judul Beranda</div>
+      </div>
+      <button class="abtn-save" onclick="saveHero()"><i class="ti ti-device-floppy"></i> Simpan</button>
+    </div>
+
+    <!-- Visi Misi -->
+    <div class="acard">
+      <div class="acard-title"><i class="ti ti-target"></i> Visi & Misi</div>
+      <div class="aform-group">
+        <label>Visi</label>
+        <textarea id="kn-visi" rows="2"></textarea>
+      </div>
+      <div class="aform-group">
+        <label>Misi (satu per baris)</label>
+        <textarea id="kn-misi" rows="6"></textarea>
+      </div>
+      <button class="abtn-save" onclick="saveVisiMisi()"><i class="ti ti-device-floppy"></i> Simpan</button>
+    </div>
+
+    <!-- Sejarah -->
+    <div class="acard">
+      <div class="acard-title"><i class="ti ti-history"></i> Sejarah</div>
+      <div class="aform-group">
+        <label>Judul</label>
+        <input type="text" id="kn-sejarahjudul" />
+      </div>
+      <div class="aform-group">
+        <label>Paragraf 1 (HTML diperbolehkan)</label>
+        <textarea id="kn-sejarahp1" rows="3"></textarea>
+      </div>
+      <div class="aform-group">
+        <label>Paragraf 2</label>
+        <textarea id="kn-sejarahp2" rows="3"></textarea>
+      </div>
+      <button class="abtn-save" onclick="saveSejarah()"><i class="ti ti-device-floppy"></i> Simpan</button>
+    </div>
+
+    <!-- Geografis -->
+    <div class="acard">
+      <div class="acard-title"><i class="ti ti-map-2"></i> Geografis</div>
+      <div class="aform-group">
+        <label>Paragraf 1</label>
+        <textarea id="kn-geop1" rows="3"></textarea>
+      </div>
+      <div class="aform-group">
+        <label>Paragraf 2</label>
+        <textarea id="kn-geop2" rows="3"></textarea>
+      </div>
+      <div class="aform-group">
+        <label>URL Peta (iframe src dari Google Maps)</label>
+        <input type="url" id="kn-peta" placeholder="https://www.google.com/maps/embed?..." />
+        <div class="aform-hint">Buka Google Maps → Bagikan → Sematkan peta → salin bagian src="..."</div>
+      </div>
+      <button class="abtn-save" onclick="saveGeografis()"><i class="ti ti-device-floppy"></i> Simpan</button>
+    </div>
+
+  </div>
+</main>
+
+<script src="admin-components.js"></script>
+<script>
+renderAdminShell('Konten Halaman');
+
+function loadForm() {
+  document.getElementById('kn-tagline').value = DATA.site.tagline;
+
+  document.getElementById('kn-visi').value = DATA.profil.visi;
+  document.getElementById('kn-misi').value = DATA.profil.misi.join('\n');
+
+  document.getElementById('kn-sejarahjudul').value = DATA.profil.sejarah.judul;
+  document.getElementById('kn-sejarahp1').value = DATA.profil.sejarah.p1;
+  document.getElementById('kn-sejarahp2').value = DATA.profil.sejarah.p2;
+
+  document.getElementById('kn-geop1').value = DATA.profil.geografis.narasi1;
+  document.getElementById('kn-geop2').value = DATA.profil.geografis.narasi2;
+  document.getElementById('kn-peta').value = DATA.profil.geografis.urlPeta;
+}
+
+function saveHero() {
+  DATA.site.tagline = document.getElementById('kn-tagline').value.trim();
+  showToast('Konten Beranda disimpan');
+}
+function saveVisiMisi() {
+  DATA.profil.visi = document.getElementById('kn-visi').value.trim();
+  DATA.profil.misi = document.getElementById('kn-misi').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  showToast('Visi & Misi disimpan');
+}
+function saveSejarah() {
+  DATA.profil.sejarah.judul = document.getElementById('kn-sejarahjudul').value.trim();
+  DATA.profil.sejarah.p1 = document.getElementById('kn-sejarahp1').value.trim();
+  DATA.profil.sejarah.p2 = document.getElementById('kn-sejarahp2').value.trim();
+  showToast('Sejarah disimpan');
+}
+function saveGeografis() {
+  DATA.profil.geografis.narasi1 = document.getElementById('kn-geop1').value.trim();
+  DATA.profil.geografis.narasi2 = document.getElementById('kn-geop2').value.trim();
+  DATA.profil.geografis.urlPeta = document.getElementById('kn-peta').value.trim();
+  showToast('Geografis disimpan');
+}
+
+loadForm();
+</script>
+</body>
+</html>

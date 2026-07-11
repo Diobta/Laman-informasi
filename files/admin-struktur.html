@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Struktur Organisasi — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+<script src="data.js"></script>
+<main class="admin-main" id="adminMain">
+  <div class="admin-content">
+
+    <div class="acard">
+      <div class="acard-title"><i class="ti ti-user-star"></i> Kepala Dukuh (Puncak Struktur)</div>
+      <p style="font-size:.83rem;color:var(--abu2);">Data Kepala Dukuh dikelola di menu terpisah untuk menjaga konsistensi data. <a href="admin-kepala.html" style="color:var(--h2);font-weight:600;">Edit di sini →</a></p>
+    </div>
+
+    <div class="acard">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+        <div class="acard-title" style="margin:0;padding:0;border:none;"><i class="ti ti-users-group"></i> Perangkat Padukuhan</div>
+        <button class="abtn-add" onclick="openModal()"><i class="ti ti-plus"></i> Tambah Anggota</button>
+      </div>
+      <div class="atable-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Jabatan</th><th>Nama</th><th>WhatsApp</th><th>Aksi</th></tr></thead>
+          <tbody id="anggotaTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Modal -->
+<div class="amodal-overlay" id="modal">
+  <div class="amodal-box">
+    <div class="amodal-header">
+      <h3 id="modalTitle">Tambah Anggota</h3>
+      <button class="amodal-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <input type="hidden" id="ag-idx" />
+    <div class="aform-group">
+      <label>Jabatan</label>
+      <input type="text" id="ag-jabatan" placeholder="misal: Ketua RT 01" />
+    </div>
+    <div class="aform-group">
+      <label>Nama</label>
+      <input type="text" id="ag-nama" />
+    </div>
+    <div class="aform-group">
+      <label>WhatsApp (opsional)</label>
+      <input type="text" id="ag-wa" placeholder="628xxx" />
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;margin-top:.75rem;">
+      <button class="abtn-add" onclick="closeModal()">Batal</button>
+      <button class="abtn-save" onclick="saveAnggota()"><i class="ti ti-device-floppy"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin-components.js"></script>
+<script>
+renderAdminShell('Struktur Organisasi');
+
+function renderTable() {
+  const tbody = document.getElementById('anggotaTable');
+  const list = DATA.struktur.anggota;
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="4"><div class="aempty">Belum ada anggota. Klik "+ Tambah Anggota".</div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map((a,i) => `
+    <tr>
+      <td style="font-weight:600;">${a.jabatan}</td>
+      <td>${a.nama}</td>
+      <td>${a.wa || '–'}</td>
+      <td style="white-space:nowrap;display:flex;gap:.4rem;">
+        <button class="abtn-edit" onclick="editAnggota(${i})"><i class="ti ti-edit"></i></button>
+        <button class="abtn-danger" onclick="deleteAnggota(${i})"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+function openModal(i) {
+  document.getElementById('modalTitle').textContent = i !== undefined ? 'Edit Anggota' : 'Tambah Anggota';
+  document.getElementById('ag-idx').value = i !== undefined ? i : '';
+  if (i !== undefined) {
+    const a = DATA.struktur.anggota[i];
+    document.getElementById('ag-jabatan').value = a.jabatan;
+    document.getElementById('ag-nama').value = a.nama;
+    document.getElementById('ag-wa').value = a.wa;
+  } else {
+    document.getElementById('ag-jabatan').value = '';
+    document.getElementById('ag-nama').value = '';
+    document.getElementById('ag-wa').value = '';
+  }
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function editAnggota(i) { openModal(i); }
+function deleteAnggota(i) {
+  if (!confirm('Hapus anggota ini?')) return;
+  DATA.struktur.anggota.splice(i,1);
+  renderTable();
+  showToast('Anggota dihapus');
+}
+function saveAnggota() {
+  const idx = document.getElementById('ag-idx').value;
+  const obj = {
+    jabatan: document.getElementById('ag-jabatan').value.trim(),
+    nama: document.getElementById('ag-nama').value.trim(),
+    wa: document.getElementById('ag-wa').value.trim()
+  };
+  if (!obj.jabatan || !obj.nama) { alert('Jabatan dan nama wajib diisi'); return; }
+  if (idx !== '') {
+    DATA.struktur.anggota[parseInt(idx)] = obj;
+  } else {
+    DATA.struktur.anggota.push(obj);
+  }
+  closeModal();
+  renderTable();
+  showToast(idx !== '' ? 'Anggota diperbarui' : 'Anggota ditambahkan');
+}
+
+renderTable();
+</script>
+</body>
+</html>

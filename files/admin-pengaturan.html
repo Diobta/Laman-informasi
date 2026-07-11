@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengaturan — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+<script src="data.js"></script>
+<main class="admin-main" id="adminMain">
+  <div class="admin-content">
+
+    <div class="acard">
+      <div class="acard-title"><i class="ti ti-settings"></i> Identitas Website</div>
+      <div class="aform-row">
+        <div class="aform-group">
+          <label>Nama Lengkap Padukuhan</label>
+          <input type="text" id="pg-nama" />
+        </div>
+        <div class="aform-group">
+          <label>Nama Singkat</label>
+          <input type="text" id="pg-singkat" />
+        </div>
+      </div>
+      <div class="aform-row">
+        <div class="aform-group">
+          <label>Inisial Logo (2 huruf)</label>
+          <input type="text" id="pg-inisial" maxlength="2" />
+        </div>
+        <div class="aform-group">
+          <label>Sub-judul (Kecamatan, Kabupaten)</label>
+          <input type="text" id="pg-sub" />
+        </div>
+      </div>
+      <button class="abtn-save" onclick="saveIdentitas()"><i class="ti ti-device-floppy"></i> Simpan</button>
+    </div>
+
+    <div class="acard">
+      <div class="acard-title"><i class="ti ti-address-book"></i> Kontak Desa</div>
+      <div class="aform-group">
+        <label>Alamat Lengkap</label>
+        <textarea id="pg-alamat" rows="2"></textarea>
+      </div>
+      <div class="aform-row">
+        <div class="aform-group">
+          <label>Telepon Kantor</label>
+          <input type="text" id="pg-telepon" />
+        </div>
+        <div class="aform-group">
+          <label>Email</label>
+          <input type="email" id="pg-email" />
+        </div>
+      </div>
+      <div class="aform-row">
+        <div class="aform-group">
+          <label>Jam Kerja</label>
+          <input type="text" id="pg-jam" />
+        </div>
+        <div class="aform-group">
+          <label>WhatsApp (untuk tombol layanan)</label>
+          <input type="text" id="pg-wa" placeholder="62812xxxxxxxx" />
+        </div>
+      </div>
+      <div class="aform-group">
+        <label>Pesan Default WhatsApp</label>
+        <textarea id="pg-watext" rows="2"></textarea>
+        <div class="aform-hint">Teks ini akan terisi otomatis saat warga klik tombol WhatsApp</div>
+      </div>
+      <button class="abtn-save" onclick="saveKontak()"><i class="ti ti-device-floppy"></i> Simpan</button>
+    </div>
+
+    <div class="acard">
+      <div class="acard-title"><i class="ti ti-download"></i> Export Data</div>
+      <p style="font-size:.87rem;color:var(--abu2);line-height:1.8;margin-bottom:1.25rem;">
+        Semua data website (Kepala Dukuh, Konten, Produk, Berita, dll) disimpan dalam satu file <code>data.js</code>.
+        Setelah melakukan perubahan di panel admin manapun, klik tombol di bawah untuk mengunduh file
+        <code>data.js</code> terbaru, lalu <strong>ganti file lama</strong> di folder website dengan file hasil unduhan ini.
+      </p>
+      <button class="abtn-save" onclick="exportData()"><i class="ti ti-download"></i> Export data.js</button>
+    </div>
+
+  </div>
+</main>
+
+<script src="admin-components.js"></script>
+<script>
+renderAdminShell('Pengaturan');
+
+function loadForm() {
+  const s = DATA.site;
+  document.getElementById('pg-nama').value    = s.nama;
+  document.getElementById('pg-singkat').value = s.singkat;
+  document.getElementById('pg-inisial').value = s.inisial;
+  document.getElementById('pg-sub').value     = s.sub;
+  document.getElementById('pg-alamat').value  = s.alamat;
+  document.getElementById('pg-telepon').value = s.telepon;
+  document.getElementById('pg-email').value   = s.email;
+  document.getElementById('pg-jam').value     = s.jamKerja;
+  document.getElementById('pg-wa').value      = s.wa;
+  document.getElementById('pg-watext').value  = decodeURIComponent(s.waText);
+}
+
+function saveIdentitas() {
+  DATA.site.nama    = document.getElementById('pg-nama').value.trim();
+  DATA.site.singkat = document.getElementById('pg-singkat').value.trim();
+  DATA.site.inisial = document.getElementById('pg-inisial').value.trim().toUpperCase();
+  DATA.site.sub     = document.getElementById('pg-sub').value.trim();
+  showToast('Identitas website disimpan');
+}
+
+function saveKontak() {
+  DATA.site.alamat  = document.getElementById('pg-alamat').value.trim();
+  DATA.site.telepon = document.getElementById('pg-telepon').value.trim();
+  DATA.site.email   = document.getElementById('pg-email').value.trim();
+  DATA.site.jamKerja= document.getElementById('pg-jam').value.trim();
+  DATA.site.wa      = document.getElementById('pg-wa').value.trim();
+  DATA.site.waText  = encodeURIComponent(document.getElementById('pg-watext').value.trim());
+  showToast('Kontak desa disimpan');
+}
+
+loadForm();
+</script>
+</body>
+</html>

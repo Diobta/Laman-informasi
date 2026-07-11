@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistik — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+<script src="data.js"></script>
+<main class="admin-main" id="adminMain">
+  <div class="admin-content">
+
+    <div class="acard">
+      <div class="acard-title"><i class="ti ti-chart-bar"></i> Edit Statistik Dusun</div>
+      <p style="font-size:.83rem;color:var(--abu2);margin-bottom:1.25rem;">Statistik ini ditampilkan di Beranda dan halaman Profil Desa.</p>
+      <div id="statEditRows"></div>
+      <div style="display:flex;gap:.75rem;margin-top:.5rem;">
+        <button class="abtn-add" onclick="addStat()"><i class="ti ti-plus"></i> Tambah Statistik</button>
+        <button class="abtn-save" onclick="saveStatistik()"><i class="ti ti-device-floppy"></i> Simpan</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="admin-components.js"></script>
+<script>
+renderAdminShell('Statistik');
+
+function loadRows() {
+  const wrap = document.getElementById('statEditRows');
+  wrap.innerHTML = DATA.statistik.map((s,i) => `
+    <div class="stat-edit-row" data-i="${i}">
+      <div class="aform-group" style="margin:0">
+        <label>Label</label>
+        <input type="text" class="stat-lbl" value="${s.label}" />
+      </div>
+      <div class="aform-group" style="margin:0">
+        <label>Nilai</label>
+        <input type="text" class="stat-val" value="${s.nilai}" />
+      </div>
+      <div class="aform-group" style="margin:0">
+        <label>Satuan</label>
+        <input type="text" class="stat-satuan" value="${s.satuan}" placeholder="ha, RT, dst" />
+      </div>
+      <div class="aform-group" style="margin:0">
+        <label>Ikon (Tabler)</label>
+        <input type="text" class="stat-ikon" value="${s.ikon}" placeholder="ti-home" />
+      </div>
+      <button class="abtn-danger" onclick="removeStat(${i})" style="height:38px;"><i class="ti ti-trash"></i></button>
+    </div>
+  `).join('');
+  document.querySelectorAll('.stat-edit-row').forEach(r => r.style.gridTemplateColumns = '1fr 1fr 1fr 1fr 44px');
+}
+
+function addStat() {
+  DATA.statistik.push({ label: 'Label Baru', nilai: '–', satuan: '', ikon: 'ti-tag' });
+  loadRows();
+}
+function removeStat(i) {
+  if (!confirm('Hapus statistik ini?')) return;
+  DATA.statistik.splice(i,1);
+  loadRows();
+}
+function saveStatistik() {
+  const rows = document.querySelectorAll('.stat-edit-row');
+  DATA.statistik = Array.from(rows).map(r => ({
+    label:  r.querySelector('.stat-lbl').value.trim(),
+    nilai:  r.querySelector('.stat-val').value.trim(),
+    satuan: r.querySelector('.stat-satuan').value.trim(),
+    ikon:   r.querySelector('.stat-ikon').value.trim() || 'ti-tag'
+  }));
+  showToast('Statistik disimpan');
+}
+
+loadRows();
+</script>
+</body>
+</html>

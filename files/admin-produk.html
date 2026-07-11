@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produk & UMKM — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+<script src="data.js"></script>
+<main class="admin-main" id="adminMain">
+  <div class="admin-content">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <span style="font-size:.88rem;color:var(--abu2);" id="produkCount"></span>
+      <button class="abtn-add" onclick="openModal()"><i class="ti ti-plus"></i> Tambah Produk</button>
+    </div>
+
+    <div class="acard" style="padding:0">
+      <div class="atable-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Foto</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Aksi</th></tr></thead>
+          <tbody id="produkTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Modal -->
+<div class="amodal-overlay" id="modal">
+  <div class="amodal-box">
+    <div class="amodal-header">
+      <h3 id="modalTitle">Tambah Produk</h3>
+      <button class="amodal-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <input type="hidden" id="pr-id" />
+    <div class="aform-group">
+      <label>Nama Produk</label>
+      <input type="text" id="pr-nama" />
+    </div>
+    <div class="aform-row">
+      <div class="aform-group">
+        <label>Kategori</label>
+        <select id="pr-kat">
+          <option>Hasil Tani</option>
+          <option>Peternakan</option>
+          <option>Makanan</option>
+          <option>Kerajinan</option>
+          <option>UMKM</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div class="aform-group">
+        <label>Penjual (opsional)</label>
+        <input type="text" id="pr-penjual" placeholder="misal: Bu Sari" />
+      </div>
+    </div>
+    <div class="aform-row">
+      <div class="aform-group">
+        <label>Harga</label>
+        <input type="text" id="pr-harga" placeholder="Rp 10.000" />
+      </div>
+      <div class="aform-group">
+        <label>Satuan Harga</label>
+        <input type="text" id="pr-satuan" placeholder="mulai / kg / pcs" />
+      </div>
+    </div>
+    <div class="aform-group">
+      <label>WhatsApp Penjual (opsional)</label>
+      <input type="text" id="pr-wa" placeholder="628xxx" />
+    </div>
+    <div class="aform-group">
+      <label>Foto (URL)</label>
+      <input type="url" id="pr-foto" placeholder="https://..." />
+    </div>
+    <div class="aform-group">
+      <label>Deskripsi</label>
+      <textarea id="pr-desc" rows="3"></textarea>
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;margin-top:.75rem;">
+      <button class="abtn-add" onclick="closeModal()">Batal</button>
+      <button class="abtn-save" onclick="saveProduk()"><i class="ti ti-device-floppy"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin-components.js"></script>
+<script>
+renderAdminShell('Produk & UMKM');
+
+function renderTable() {
+  document.getElementById('produkCount').textContent = `${DATA.produk.length} produk terdaftar`;
+  const tbody = document.getElementById('produkTable');
+  if (!DATA.produk.length) {
+    tbody.innerHTML = `<tr><td colspan="5"><div class="aempty">Belum ada produk. Klik "+ Tambah Produk".</div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = DATA.produk.map(p => `
+    <tr>
+      <td><img class="athumb" src="${p.foto || 'https://placehold.co/60x44/eee/999?text=–'}" alt="${p.nama}" /></td>
+      <td style="font-weight:600;">${p.nama}</td>
+      <td><span class="badge b-kegiatan">${p.kategori}</span></td>
+      <td style="font-size:.85rem;">${p.harga} <small style="color:var(--abu3);">${p.hargaSatuan}</small></td>
+      <td style="white-space:nowrap;display:flex;gap:.4rem;">
+        <button class="abtn-edit" onclick="editProduk(${p.id})"><i class="ti ti-edit"></i></button>
+        <button class="abtn-danger" onclick="deleteProduk(${p.id})"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+function openModal(id) {
+  document.getElementById('modalTitle').textContent = id ? 'Edit Produk' : 'Tambah Produk';
+  document.getElementById('pr-id').value = id || '';
+  if (id) {
+    const p = DATA.produk.find(x => x.id === id);
+    document.getElementById('pr-nama').value = p.nama;
+    document.getElementById('pr-kat').value = p.kategori;
+    document.getElementById('pr-penjual').value = p.penjual || '';
+    document.getElementById('pr-harga').value = p.harga;
+    document.getElementById('pr-satuan').value = p.hargaSatuan;
+    document.getElementById('pr-wa').value = p.wa || '';
+    document.getElementById('pr-foto').value = p.foto;
+    document.getElementById('pr-desc').value = p.deskripsi;
+  } else {
+    ['pr-nama','pr-penjual','pr-harga','pr-satuan','pr-wa','pr-foto','pr-desc'].forEach(i => document.getElementById(i).value = '');
+    document.getElementById('pr-kat').value = 'Hasil Tani';
+  }
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function editProduk(id) { openModal(id); }
+function deleteProduk(id) {
+  if (!confirm('Hapus produk ini?')) return;
+  DATA.produk = DATA.produk.filter(p => p.id !== id);
+  renderTable();
+  showToast('Produk dihapus');
+}
+function saveProduk() {
+  const id = document.getElementById('pr-id').value;
+  const obj = {
+    id: id ? parseInt(id) : Date.now(),
+    nama: document.getElementById('pr-nama').value.trim(),
+    kategori: document.getElementById('pr-kat').value,
+    penjual: document.getElementById('pr-penjual').value.trim(),
+    harga: document.getElementById('pr-harga').value.trim(),
+    hargaSatuan: document.getElementById('pr-satuan').value.trim(),
+    wa: document.getElementById('pr-wa').value.trim(),
+    foto: document.getElementById('pr-foto').value.trim(),
+    deskripsi: document.getElementById('pr-desc').value.trim()
+  };
+  if (!obj.nama) { alert('Nama produk wajib diisi'); return; }
+  if (id) {
+    const idx = DATA.produk.findIndex(p => p.id === parseInt(id));
+    DATA.produk[idx] = obj;
+  } else {
+    DATA.produk.push(obj);
+  }
+  closeModal();
+  renderTable();
+  showToast(id ? 'Produk diperbarui' : 'Produk ditambahkan');
+}
+
+renderTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berita & Kegiatan — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+<script src="data.js"></script>
+<main class="admin-main" id="adminMain">
+  <div class="admin-content">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <span style="font-size:.88rem;color:var(--abu2);" id="beritaCount"></span>
+      <button class="abtn-add" onclick="openModal()"><i class="ti ti-plus"></i> Tambah</button>
+    </div>
+
+    <div class="acard" style="padding:0">
+      <div class="atable-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Judul</th><th>Label</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+          <tbody id="beritaTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Modal -->
+<div class="amodal-overlay" id="modal">
+  <div class="amodal-box">
+    <div class="amodal-header">
+      <h3 id="modalTitle">Tambah Berita</h3>
+      <button class="amodal-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <input type="hidden" id="b-id" />
+    <div class="aform-group">
+      <label>Judul</label>
+      <input type="text" id="b-judul" />
+    </div>
+    <div class="aform-row">
+      <div class="aform-group">
+        <label>Label</label>
+        <select id="b-label">
+          <option>Berita</option>
+          <option>Kegiatan</option>
+          <option>Pengumuman</option>
+        </select>
+      </div>
+      <div class="aform-group">
+        <label>Tanggal</label>
+        <input type="date" id="b-tgl" />
+      </div>
+    </div>
+    <div class="aform-group">
+      <label>Estimasi Waktu Baca</label>
+      <input type="text" id="b-baca" placeholder="misal: 2 menit baca" />
+    </div>
+    <div class="aform-group">
+      <label>Foto (URL, opsional)</label>
+      <input type="url" id="b-foto" placeholder="https://..." />
+    </div>
+    <div class="aform-group">
+      <label>Ringkasan (tampil di kartu)</label>
+      <textarea id="b-ringkasan" rows="2"></textarea>
+    </div>
+    <div class="aform-group">
+      <label>Isi Lengkap</label>
+      <textarea id="b-isi" rows="5"></textarea>
+    </div>
+    <div style="display:flex;gap:.75rem;justify-content:flex-end;margin-top:.75rem;">
+      <button class="abtn-add" onclick="closeModal()">Batal</button>
+      <button class="abtn-save" onclick="saveBerita()"><i class="ti ti-device-floppy"></i> Simpan</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin-components.js"></script>
+<script>
+renderAdminShell('Berita & Kegiatan');
+
+function renderTable() {
+  document.getElementById('beritaCount').textContent = `${DATA.berita.length} berita & kegiatan`;
+  const sorted = [...DATA.berita].sort((a,b) => new Date(b.tanggal)-new Date(a.tanggal));
+  const tbody = document.getElementById('beritaTable');
+  if (!sorted.length) {
+    tbody.innerHTML = `<tr><td colspan="4"><div class="aempty">Belum ada berita. Klik "+ Tambah".</div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = sorted.map(b => `
+    <tr>
+      <td style="font-weight:600;max-width:300px;">${b.judul}</td>
+      <td>${badge(b.label)}</td>
+      <td style="white-space:nowrap;font-size:.84rem;color:var(--abu2);">${fmtTgl(b.tanggal)}</td>
+      <td style="white-space:nowrap;display:flex;gap:.4rem;">
+        <button class="abtn-edit" onclick="editBerita(${b.id})"><i class="ti ti-edit"></i></button>
+        <button class="abtn-danger" onclick="deleteBerita(${b.id})"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+function openModal(id) {
+  document.getElementById('modalTitle').textContent = id ? 'Edit Berita' : 'Tambah Berita';
+  document.getElementById('b-id').value = id || '';
+  if (id) {
+    const b = DATA.berita.find(x => x.id === id);
+    document.getElementById('b-judul').value = b.judul;
+    document.getElementById('b-label').value = b.label;
+    document.getElementById('b-tgl').value = b.tanggal;
+    document.getElementById('b-baca').value = b.baca;
+    document.getElementById('b-foto').value = b.foto || '';
+    document.getElementById('b-ringkasan').value = b.ringkasan;
+    document.getElementById('b-isi').value = b.isi;
+  } else {
+    ['b-judul','b-foto','b-ringkasan','b-isi'].forEach(i => document.getElementById(i).value = '');
+    document.getElementById('b-label').value = 'Berita';
+    document.getElementById('b-tgl').value = new Date().toISOString().split('T')[0];
+    document.getElementById('b-baca').value = '2 menit baca';
+  }
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function editBerita(id) { openModal(id); }
+function deleteBerita(id) {
+  if (!confirm('Hapus berita ini?')) return;
+  DATA.berita = DATA.berita.filter(b => b.id !== id);
+  renderTable();
+  showToast('Berita dihapus');
+}
+function saveBerita() {
+  const id = document.getElementById('b-id').value;
+  const obj = {
+    id: id ? parseInt(id) : Date.now(),
+    judul: document.getElementById('b-judul').value.trim(),
+    label: document.getElementById('b-label').value,
+    tanggal: document.getElementById('b-tgl').value,
+    baca: document.getElementById('b-baca').value.trim() || '2 menit baca',
+    foto: document.getElementById('b-foto').value.trim(),
+    ringkasan: document.getElementById('b-ringkasan').value.trim(),
+    isi: document.getElementById('b-isi').value.trim()
+  };
+  if (!obj.judul) { alert('Judul berita wajib diisi'); return; }
+  if (id) {
+    const idx = DATA.berita.findIndex(b => b.id === parseInt(id));
+    DATA.berita[idx] = obj;
+  } else {
+    DATA.berita.push(obj);
+  }
+  closeModal();
+  renderTable();
+  showToast(id ? 'Berita diperbarui' : 'Berita ditambahkan');
+}
+
+renderTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="admin-body">
+  <script src="data.js"></script>
+  <main class="admin-main" id="adminMain">
+    <div class="admin-content">
+
+      <div class="dash-stats" id="dashStats"></div>
+
+      <div class="acard">
+        <div class="acard-title"><i class="ti ti-clock"></i> Berita & Kegiatan Terbaru</div>
+        <div id="dashBerita"></div>
+      </div>
+
+      <div class="acard">
+        <div class="acard-title"><i class="ti ti-bolt"></i> Akses Cepat</div>
+        <di v style="display:flex;flex-wrap:wrap;gap:.75rem;">
+          <a href="admin-kepala.html" class="abtn-add"><i class="ti ti-user-star"></i> Edit Kepala Dukuh</a>
+          <a href="admin-produk.html" class="abtn-add"><i class="ti ti-shopping-bag"></i> Tambah Produk</a>
+          <a href="admin-berita.html" class="abtn-add"><i class="ti ti-news"></i> Tambah Berita</a>
+          <a href="admin-pengaturan.html" class="abtn-add"><i class="ti ti-settings"></i> Pengaturan</a>
+      </div>
+    </div>
+
+    </div>
+  </main>
+
+  <script src="admin-components.js"></script>
+  <script>
+    renderAdminShell('Dashboard');
+
+    document.getElementById('dashStats').innerHTML = `
+  <div class="dash-stat"><div class="dash-stat-icon"><i class="ti ti-shopping-bag"></i></div><div><div class="dash-stat-val">${DATA.produk.length}</div><div class="dash-stat-lbl">Produk & UMKM</div></div></div>
+  <div class="dash-stat"><div class="dash-stat-icon"><i class="ti ti-news"></i></div><div><div class="dash-stat-val">${DATA.berita.length}</div><div class="dash-stat-lbl">Berita & Kegiatan</div></div></div>
+  <div class="dash-stat"><div class="dash-stat-icon"><i class="ti ti-users"></i></div><div><div class="dash-stat-val">${DATA.statistik.find(s => s.label === 'Jiwa Penduduk')?.nilai || '–'}</div><div class="dash-stat-lbl">Jiwa Penduduk</div></div></div>
+  <div class="dash-stat"><div class="dash-stat-icon"><i class="ti ti-home"></i></div><div><div class="dash-stat-val">${DATA.statistik.find(s => s.label === 'Kepala Keluarga')?.nilai || '–'}</div><div class="dash-stat-lbl">Kepala Keluarga</div></div></div>
+  <div class="dash-stat"><div class="dash-stat-icon"><i class="ti ti-sitemap"></i></div><div><div class="dash-stat-val">${DATA.struktur.anggota.length + 1}</div><div class="dash-stat-lbl">Perangkat Dusun</div></div></div>
+  <div class="dash-stat"><div class="dash-stat-icon"><i class="ti ti-file-certificate"></i></div><div><div class="dash-stat-val">${DATA.layanan.length}</div><div class="dash-stat-lbl">Jenis Layanan</div></div></div>
+`;
+
+    const sorted = [...DATA.berita].sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal)).slice(0, 5);
+    document.getElementById('dashBerita').innerHTML = sorted.length
+      ? `<div class="atable-wrap"><table class="admin-table"><thead><tr><th>Judul</th><th>Label</th><th>Tanggal</th></tr></thead><tbody>${sorted.map(b => `<tr><td>${b.judul}</td><td>${badge(b.label)}</td><td>${fmtTgl(b.tanggal)}</td></tr>`).join('')
+      }</tbody></table></div>`
+      : '<div class="aempty">Belum ada berita</div>';
+  </script>
+</body>
+
+</html>

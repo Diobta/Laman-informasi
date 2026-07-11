@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Komoditas & Produk — Dusun Ngasem</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>try{
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary-fixed": "#ccead6",
+          "on-primary-fixed-variant": "#324c3e",
+          "on-tertiary-fixed": "#1c1c16",
+          "on-tertiary-container": "#b0aea5",
+          "on-error": "#ffffff",
+          "inverse-primary": "#b0cdbb",
+          "secondary-container": "#fe9977",
+          "surface-dim": "#dbd9d9",
+          "inverse-on-surface": "#f2f0f0",
+          "on-tertiary-fixed-variant": "#484740",
+          "on-secondary-container": "#762f15",
+          "surface-bright": "#fbf9f8",
+          "error-container": "#ffdad6",
+          "error": "#ba1a1a",
+          "background": "#fbf9f8",
+          "on-tertiary": "#ffffff",
+          "surface-container-lowest": "#ffffff",
+          "primary": "#173124",
+          "on-primary": "#ffffff",
+          "tertiary-fixed-dim": "#c9c6bd",
+          "tertiary-container": "#42423b",
+          "surface-container-low": "#f5f3f3",
+          "surface-container-high": "#eae8e7",
+          "inverse-surface": "#303030",
+          "primary-container": "#2d4739",
+          "surface-container-highest": "#e4e2e2",
+          "tertiary-fixed": "#e5e2d9",
+          "secondary": "#96472b",
+          "surface": "#fbf9f8",
+          "on-surface": "#1b1c1c",
+          "surface-tint": "#496455",
+          "on-surface-variant": "#424844",
+          "secondary-fixed": "#ffdbd0",
+          "on-background": "#1b1c1c",
+          "on-error-container": "#93000a",
+          "secondary-fixed-dim": "#ffb59c",
+          "outline-variant": "#c2c8c2",
+          "on-primary-fixed": "#062014",
+          "on-secondary-fixed": "#390c00",
+          "on-secondary-fixed-variant": "#783116",
+          "primary-fixed-dim": "#b0cdbb",
+          "outline": "#727973",
+          "tertiary": "#2c2c26",
+          "on-secondary": "#ffffff",
+          "surface-container": "#efeded",
+          "surface-variant": "#e4e2e2",
+          "on-primary-container": "#98b5a3"
+        },
+        "spacing": {
+          "gutter": "24px",
+          "margin-mobile": "16px",
+          "stack-sm": "8px",
+          "stack-md": "24px",
+          "container-max": "1200px",
+          "margin-desktop": "40px",
+          "stack-lg": "48px",
+          "base": "8px"
+        },
+        "fontFamily": {
+          "headline-xl": ["Playfair Display"],
+          "headline-lg": ["Playfair Display"],
+          "headline-md": ["Playfair Display"],
+          "body-lg": ["Inter"],
+          "headline-lg-mobile": ["Playfair Display"],
+          "label-md": ["Inter"],
+          "caption": ["Inter"],
+          "body-md": ["Inter"]
+        },
+        "fontSize": {
+          "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "headline-lg": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+          "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+          "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+          "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "700"}],
+          "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+          "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+          "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+        }
+      },
+    },
+  }
+}catch(_e){}</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+  .card-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(23, 49, 36, 0.12);
+  }
+  .card-shadow {
+    box-shadow: 0 4px 24px rgba(45, 71, 57, 0.08);
+  }
+  .mobile-menu { display: none; }
+  .mobile-menu.open { display: flex; }
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body class="font-body-md text-body-md bg-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<script src="data.js"></script>
+
+<!-- ═══ TOP NAVIGATION ═══ -->
+<header class="bg-surface w-full top-0 sticky z-50 border-b-2 border-primary">
+  <div class="flex justify-between items-center h-16 px-4 sm:px-gutter max-w-container-max mx-auto">
+    <a href="index.html" class="font-headline-md text-headline-md font-bold text-primary">Dusun Ngasem</a>
+    <nav class="hidden md:flex items-center space-x-8">
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="index.html">Beranda</a>
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="profil.html">Profil Desa</a>
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="struktur.html">Struktur</a>
+      <a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1 font-bold" href="produk.html">Products</a>
+      <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" href="berita.html">Berita</a>
+    </nav>
+    <button id="menuToggle" class="md:hidden p-2 text-primary" aria-label="Toggle menu">
+      <span class="material-symbols-outlined text-[28px]">menu</span>
+    </button>
+  </div>
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu flex-col bg-surface border-t border-outline-variant md:hidden">
+    <a class="px-6 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors text-sm" href="index.html">Beranda</a>
+    <a class="px-6 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors text-sm" href="profil.html">Profil Desa</a>
+    <a class="px-6 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors text-sm" href="struktur.html">Struktur</a>
+    <a class="px-6 py-3 text-primary font-semibold text-sm border-l-4 border-primary bg-primary-fixed/30" href="produk.html">Products</a>
+    <a class="px-6 py-3 text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-colors text-sm border-b border-outline-variant/30" href="berita.html">Berita</a>
+  </div>
+</header>
+
+<main class="max-w-container-max mx-auto px-4 sm:px-gutter py-stack-lg">
+
+  <!-- Breadcrumb & Title -->
+  <section class="mb-stack-lg">
+    <nav class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant mb-stack-sm">
+      <a class="hover:text-primary" href="index.html">Beranda</a>
+      <span class="material-symbols-outlined text-sm">chevron_right</span>
+      <span class="text-primary font-bold">Komoditas &amp; Produk</span>
+    </nav>
+    <h1 class="font-headline-xl text-headline-xl text-primary mb-4">Komoditas &amp; Produk Desa</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">Hasil bumi dan produk buatan warga Padukuhan Ngasem Botodayaan — langsung terhubung ke penjual.</p>
+  </section>
+
+  <!-- Filter Buttons -->
+  <section class="mb-stack-md">
+    <div class="flex flex-wrap gap-2" id="filterRow"></div>
+  </section>
+
+  <div class="border-b border-outline-variant mb-stack-lg"></div>
+
+  <!-- Product Grid -->
+  <section class="mb-stack-lg">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="produkGrid"></div>
+  </section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="w-full mt-stack-lg bg-primary text-on-primary py-stack-lg px-4 sm:px-gutter">
+  <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <!-- Brand -->
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-col">
+        <span class="font-headline-md text-headline-md text-on-primary">NB - Ngasem Botodayaan</span>
+        <span class="font-label-md text-label-md text-secondary-fixed opacity-90">Laman Informasi Desa</span>
+      </div>
+      <p class="font-body-md text-body-md opacity-80 leading-relaxed">
+        Gerbang informasi digital warga Ngasem Botodayaan. Dikelola oleh Pemerintah Desa untuk transparansi dan pelayanan.
+      </p>
+    </div>
+    <!-- Jelajahi -->
+    <div class="flex flex-col gap-4">
+      <h4 class="font-label-md text-label-md text-secondary-fixed uppercase tracking-wider">Jelajahi</h4>
+      <nav class="flex flex-col gap-2 font-body-md text-body-md">
+        <a href="profil.html" class="hover:text-secondary-fixed transition-colors">Profil Desa</a>
+        <a href="struktur.html" class="hover:text-secondary-fixed transition-colors">Struktur Organisasi</a>
+        <a href="produk.html" class="hover:text-secondary-fixed transition-colors">Komoditas &amp; Produk Desa</a>
+        <a href="berita.html" class="hover:text-secondary-fixed transition-colors">Berita Desa</a>
+      </nav>
+    </div>
+    <!-- Layanan -->
+    <div class="flex flex-col gap-4">
+      <h4 class="font-label-md text-label-md text-secondary-fixed uppercase tracking-wider">Layanan</h4>
+      <nav class="flex flex-col gap-2 font-body-md text-body-md">
+        <a href="#" class="hover:text-secondary-fixed transition-colors">Kependudukan</a>
+        <a href="#" class="hover:text-secondary-fixed transition-colors">Pengumuman</a>
+        <a href="#" class="hover:text-secondary-fixed transition-colors">Bantuan Sosial</a>
+        <a href="#" class="hover:text-secondary-fixed transition-colors">Semua Layanan</a>
+      </nav>
+    </div>
+    <!-- Kontak -->
+    <div class="flex flex-col gap-4">
+      <h4 class="font-label-md text-label-md text-secondary-fixed uppercase tracking-wider">Kontak Desa</h4>
+      <div class="flex flex-col gap-3 font-body-md text-body-md opacity-90">
+        <div class="flex gap-2">
+          <span class="material-symbols-outlined text-[20px] shrink-0">location_on</span>
+          <span>Ngasem Botodayaan, Botodayaan, Rongkop, Gunungkidul 55883</span>
+        </div>
+        <div class="flex gap-2">
+          <span class="material-symbols-outlined text-[20px] shrink-0">call</span>
+          <span>(0274) 000-0000</span>
+        </div>
+        <div class="flex gap-2">
+          <span class="material-symbols-outlined text-[20px] shrink-0">mail</span>
+          <span>ngasembotodayaan@gmail.com</span>
+        </div>
+        <div class="flex gap-2">
+          <span class="material-symbols-outlined text-[20px] shrink-0">schedule</span>
+          <span>Senin–Jumat, 08.00–15.00 WIB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto mt-12 pt-8 border-t border-on-primary/10 flex flex-col md:flex-row justify-between items-center gap-4">
+    <div class="font-caption text-caption opacity-75">© 2026 Ngasem Botodayaan. Semua hak dilindungi.</div>
+    <div class="flex gap-6 font-caption text-caption opacity-75">
+      <a href="#" class="hover:text-on-primary transition-colors">Privacy Policy</a>
+      <a href="#" class="hover:text-on-primary transition-colors">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script>
+  // ── Filter ──
+  const kategoriList = ['Semua', ...new Set(DATA.produk.map(p => p.kategori))];
+
+  function renderFilter(active) {
+    document.getElementById('filterRow').innerHTML = kategoriList.map(k =>
+      `<button class="px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 border ${
+        k === active
+          ? 'bg-primary text-on-primary border-primary'
+          : 'bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:bg-primary-fixed hover:text-primary hover:border-primary-fixed'
+      }" onclick="filterProduk('${k}')">${k}</button>`
+    ).join('');
+  }
+
+  // ── Render Cards ──
+  function renderProduk(list) {
+    const grid = document.getElementById('produkGrid');
+
+    if (!list.length) {
+      grid.innerHTML = `
+        <div class="col-span-full text-center py-16">
+          <span class="material-symbols-outlined text-[48px] text-outline-variant mb-4 block">inventory_2</span>
+          <p class="font-body-lg text-on-surface-variant">Belum ada produk pada kategori ini.</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(p => `
+      <div class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant card-shadow group flex flex-col h-full card-lift">
+        <!-- Thumbnail -->
+        <div class="h-48 sm:h-56 overflow-hidden bg-surface-container-high flex items-center justify-center relative">
+          <span class="absolute top-3 right-3 px-2 py-1 bg-surface/90 backdrop-blur-sm rounded-full text-caption font-label-md text-primary shadow-sm z-10">${p.kategori}</span>
+          ${p.foto
+            ? `<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${p.foto}" alt="${p.nama}">`
+            : `<span class="material-symbols-outlined text-[56px] text-outline-variant">image</span>`
+          }
+        </div>
+        <!-- Body -->
+        <div class="p-5 flex-grow flex flex-col">
+          <h3 class="font-headline-md text-headline-md text-primary mb-2 leading-snug" style="font-size:18px; line-height:1.4;">${p.nama}</h3>
+          <p class="text-on-surface-variant font-body-md text-body-md flex-grow mb-4" style="font-size:14px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">${p.deskripsi}</p>
+          <div class="flex items-center justify-between mt-auto">
+            <div class="font-label-md text-secondary" style="font-size:16px;">
+              ${p.harga} <span class="text-xs text-on-surface-variant font-normal ml-1">${p.hargaSatuan}</span>
+            </div>
+            ${p.wa
+              ? `<a href="https://wa.me/${p.wa}" target="_blank" class="bg-[#25D366] hover:bg-[#128C7E] text-white px-3 py-1.5 rounded-lg font-label-md text-sm flex items-center gap-1 transition-colors shadow-sm">
+                   <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 3.825 0 6.938 3.112 6.938 6.937 0 3.824-3.113 6.938-6.939 6.938z"/></svg>
+                   Hubungi
+                 </a>`
+              : `<span class="px-3 py-1.5 border border-outline-variant text-on-surface-variant rounded-lg font-label-md text-sm cursor-not-allowed opacity-60">Detail</span>`
+            }
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterProduk(kat) {
+    renderFilter(kat);
+    const list = kat === 'Semua' ? DATA.produk : DATA.produk.filter(p => p.kategori === kat);
+    renderProduk(list);
+  }
+
+  // ── Init ──
+  filterProduk('Semua');
+
+  // ── Mobile Menu ──
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const menuIcon = menuToggle.querySelector('.material-symbols-outlined');
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    menuIcon.textContent = mobileMenu.classList.contains('open') ? 'close' : 'menu';
+  });
+
+  // ── Scroll fade-in ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('opacity-100', 'translate-y-0');
+        entry.target.classList.remove('opacity-0', 'translate-y-8');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('main > section').forEach(section => {
+    section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+    observer.observe(section);
+  });
+</script>
+
+</body>
+</html>
